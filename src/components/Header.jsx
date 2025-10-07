@@ -1,5 +1,8 @@
 import React from 'react';
 import { Gift, Bell, Settings } from 'lucide-react';
+import { ConnectWallet, Wallet, WalletDropdown } from '@coinbase/onchainkit/wallet';
+import { Avatar, Name, Identity } from '@coinbase/onchainkit/identity';
+import { color } from '@coinbase/onchainkit/theme';
 
 export default function Header() {
   return (
@@ -20,6 +23,20 @@ export default function Header() {
             <button className="p-2 rounded-lg hover:bg-surface transition-colors">
               <Bell className="w-5 h-5 text-textMuted" />
             </button>
+            
+            <Wallet>
+              <ConnectWallet>
+                <Avatar className="h-6 w-6" />
+                <Name />
+              </ConnectWallet>
+              <WalletDropdown>
+                <Identity className="px-4 pt-3 pb-2" hasCopyAddressOnClick>
+                  <Avatar />
+                  <Name />
+                </Identity>
+              </WalletDropdown>
+            </Wallet>
+            
             <button className="p-2 rounded-lg hover:bg-surface transition-colors">
               <Settings className="w-5 h-5 text-textMuted" />
             </button>

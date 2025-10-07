@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { X, Gift, Video, Image, DollarSign } from 'lucide-react';
+import { X, Gift, Video, Image, DollarSign, Wallet } from 'lucide-react';
+import { Transaction, TransactionButton, TransactionStatus, TransactionStatusLabel, TransactionStatusAction } from '@coinbase/onchainkit/transaction';
+import { useAccount } from 'wagmi';
+import AIGiftSuggestions from './AIGiftSuggestions';
 
 export default function GiftScheduler({ occasion, recipient, onSchedule, onClose }) {
+  const { address, isConnected } = useAccount();
   const [activeTab, setActiveTab] = useState('crypto');
+  const [showAISuggestions, setShowAISuggestions] = useState(false);
   const [giftData, setGiftData] = useState({
     giftType: 'crypto',
     cryptoAmount: '25',
@@ -58,7 +63,7 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
         <div className="flex border-b border-border">
           <button
             onClick={() => setActiveTab('crypto')}
-            className={`flex-1 px-6 py-3 text-sm font-medium transition-colors ${
+            className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === 'crypto'
                 ? 'text-primary border-b-2 border-primary bg-primary/5'
                 : 'text-textMuted hover:text-text'
@@ -69,7 +74,7 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
           </button>
           <button
             onClick={() => setActiveTab('physical')}
-            className={`flex-1 px-6 py-3 text-sm font-medium transition-colors ${
+            className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === 'physical'
                 ? 'text-primary border-b-2 border-primary bg-primary/5'
                 : 'text-textMuted hover:text-text'
@@ -77,6 +82,17 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
           >
             <Gift className="w-4 h-4 mx-auto mb-1" />
             Physical
+          </button>
+          <button
+            onClick={() => setActiveTab('ai')}
+            className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+              activeTab === 'ai'
+                ? 'text-primary border-b-2 border-primary bg-primary/5'
+                : 'text-textMuted hover:text-text'
+            }`}
+          >
+            <Wallet className="w-4 h-4 mx-auto mb-1" />
+            AI Ideas
           </button>
         </div>
 
@@ -240,14 +256,34 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
             </div>
           )}
 
+          {/* AI Suggestions Tab */}
+          {activeTab === 'ai' && (
+            <div className="space-y-4">
+              <AIGiftSuggestions
+                recipient={recipient}
+                budget={giftData.budget}
+                onAddGift={(suggestion) => {
+                  setGiftData(prev => ({
+                    ...prev,
+                    physicalGiftCategory: suggestion.category.toLowerCase(),
+                    budget: suggestion.price,
+                    giftType: 'physical'
+                  }));
+                  setActiveTab('physical');
+                }}
+              />
+            </div>
+          )}
+
           {/* Summary */}
-          <div className="bg-surface rounded-lg p-4">
-            <h4 className="font-medium text-text mb-2">Summary</h4>
-            <div className="space-y-1 text-sm">
-              <div className="flex justify-between">
-                <span className="text-textMuted">Gift Type:</span>
-                <span className="text-text capitalize">{activeTab}</span>
-              </div>
+          {activeTab !== 'ai' && (
+            <div className="bg-surface rounded-lg p-4">
+              <h4 className="font-medium text-text mb-2">Summary</h4>
+              <div className="space-y-1 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-textMuted">Gift Type:</span>
+                  <span className="text-text capitalize">{activeTab}</span>
+                </div>
               {activeTab === 'crypto' && (
                 <>
                   <div className="flex justify-between">
@@ -266,19 +302,21 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
                   <span className="text-text">~${giftData.budget}</span>
                 </div>
               )}
-              <div className="flex justify-between font-medium pt-2 border-t border-border">
-                <span className="text-text">Total:</span>
-                <span className="text-text">
-                  ${activeTab === 'crypto' 
-                    ? (parseFloat(giftData.cryptoAmount) * 1.03).toFixed(2)
-                    : giftData.budget}
-                </span>
+                <div className="flex justify-between font-medium pt-2 border-t border-border">
+                  <span className="text-text">Total:</span>
+                  <span className="text-text">
+                    ${activeTab === 'crypto' 
+                      ? (parseFloat(giftData.cryptoAmount) * 1.03).toFixed(2)
+                      : giftData.budget}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Actions */}
-          <div className="flex space-x-3">
+          {activeTab !== 'ai' && (
+            <div className="flex space-x-3">
             <button
               type="button"
               onClick={onClose}
@@ -296,7 +334,8 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
             >
               Schedule Gift
             </button>
-          </div>
+            </div>
+          )}
         </form>
       </div>
     </div>
