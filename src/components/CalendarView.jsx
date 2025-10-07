@@ -4,7 +4,7 @@ import { format, addDays } from 'date-fns';
 import { useGiftChain } from '../hooks/useGiftChain';
 import OccasionCard from './OccasionCard';
 
-export default function CalendarView({ occasions, scheduledGifts, onScheduleGift }) {
+export default function CalendarView({ occasions, scheduledGifts, onScheduleGift, onCreateCard }) {
   const { getUpcomingOccasions } = useGiftChain();
   const upcomingOccasions = getUpcomingOccasions();
   
@@ -34,6 +34,7 @@ export default function CalendarView({ occasions, scheduledGifts, onScheduleGift
                 occasion={occasion}
                 variant="today"
                 onScheduleGift={onScheduleGift}
+                onCreateCard={onCreateCard}
               />
             ))}
           </div>
@@ -51,6 +52,7 @@ export default function CalendarView({ occasions, scheduledGifts, onScheduleGift
                 occasion={occasion}
                 variant="upcoming"
                 onScheduleGift={onScheduleGift}
+                onCreateCard={onCreateCard}
               />
             ))}
           </div>
@@ -68,6 +70,7 @@ export default function CalendarView({ occasions, scheduledGifts, onScheduleGift
                 occasion={occasion}
                 variant="future"
                 onScheduleGift={onScheduleGift}
+                onCreateCard={onCreateCard}
               />
             ))}
           </div>

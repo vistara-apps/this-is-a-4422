@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Calendar, Gift, Wallet, Users, Settings, Plus } from 'lucide-react';
+import { Calendar, Gift, Wallet, Users, Settings, Plus, Sparkles } from 'lucide-react';
 import CalendarView from './components/CalendarView';
 import VaultDashboard from './components/VaultDashboard';
 import Recipients from './components/Recipients';
 import GiftScheduler from './components/GiftScheduler';
+import BirthdayCardGenerator from './components/BirthdayCardGenerator';
+import SavedCards from './components/SavedCards';
 import Header from './components/Header';
 import Navigation from './components/Navigation';
 import { useGiftChain } from './hooks/useGiftChain';
@@ -11,6 +13,7 @@ import { useGiftChain } from './hooks/useGiftChain';
 function App() {
   const [activeTab, setActiveTab] = useState('calendar');
   const [showGiftScheduler, setShowGiftScheduler] = useState(false);
+  const [showCardGenerator, setShowCardGenerator] = useState(false);
   const [selectedOccasion, setSelectedOccasion] = useState(null);
   
   const {
@@ -31,19 +34,40 @@ function App() {
   };
 
   const handleGiftScheduled = (giftData) => {
-    scheduleGift({
+    const scheduledGift = scheduleGift({
       ...giftData,
       occasionId: selectedOccasion.id,
       userId: 'user1' // Mock user ID
     });
-    setShowGiftScheduler(false);
+
+    // If AI card is enabled, show card generator
+    if (giftData.aiCard) {
+      setShowGiftScheduler(false);
+      setShowCardGenerator(true);
+    } else {
+      setShowGiftScheduler(false);
+      setSelectedOccasion(null);
+    }
+  };
+
+  const handleCreateCard = (occasionId) => {
+    const occasion = occasions.find(o => o.id === occasionId);
+    setSelectedOccasion(occasion);
+    setShowCardGenerator(true);
+  };
+
+  const handleCardCreated = (cardData) => {
+    // Save card data (could be integrated with the gift data)
+    console.log('Card created:', cardData);
+    setShowCardGenerator(false);
     setSelectedOccasion(null);
   };
 
   const navItems = [
     { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'vault', label: 'Vault', icon: Wallet },
-    { id: 'recipients', label: 'Recipients', icon: Users }
+    { id: 'recipients', label: 'Recipients', icon: Users },
+    { id: 'cards', label: 'Cards', icon: Sparkles }
   ];
 
   return (
@@ -57,6 +81,7 @@ function App() {
               occasions={occasions}
               scheduledGifts={scheduledGifts}
               onScheduleGift={handleScheduleGift}
+              onCreateCard={handleCreateCard}
             />
           )}
           
@@ -77,6 +102,10 @@ function App() {
               onScheduleGift={handleScheduleGift}
             />
           )}
+
+          {activeTab === 'cards' && (
+            <SavedCards />
+          )}
         </div>
       </main>
 
@@ -93,6 +122,18 @@ function App() {
           onSchedule={handleGiftScheduled}
           onClose={() => {
             setShowGiftScheduler(false);
+            setSelectedOccasion(null);
+          }}
+        />
+      )}
+
+      {showCardGenerator && selectedOccasion && (
+        <BirthdayCardGenerator
+          occasion={selectedOccasion}
+          recipient={recipients.find(r => r.id === selectedOccasion?.recipientId)}
+          onCardCreated={handleCardCreated}
+          onClose={() => {
+            setShowCardGenerator(false);
             setSelectedOccasion(null);
           }}
         />
