@@ -1,8 +1,8 @@
 import React from 'react';
-import { Gift, Clock, CheckCircle, Calendar } from 'lucide-react';
+import { Gift, Clock, CheckCircle, Calendar, Sparkles } from 'lucide-react';
 import { format } from 'date-fns';
 
-export default function OccasionCard({ occasion, variant = 'upcoming', onScheduleGift }) {
+export default function OccasionCard({ occasion, variant = 'upcoming', onScheduleGift, onCreateCard }) {
   const getVariantStyles = () => {
     switch (variant) {
       case 'today':
@@ -57,15 +57,28 @@ export default function OccasionCard({ occasion, variant = 'upcoming', onSchedul
     }
 
     return (
-      <button
-        onClick={() => onScheduleGift(occasion.id)}
-        className={`btn-primary text-sm px-4 py-2 ${
-          variant === 'today' ? 'bg-white text-accent hover:bg-gray-100' : ''
-        }`}
-      >
-        <Gift className="w-4 h-4 mr-1" />
-        Schedule Gift
-      </button>
+      <div className="flex space-x-2">
+        {onCreateCard && occasion.type === 'birthday' && (
+          <button
+            onClick={() => onCreateCard(occasion.id)}
+            className={`btn-secondary text-sm px-3 py-2 ${
+              variant === 'today' ? 'bg-white/20 text-white hover:bg-white/30 border-white/30' : ''
+            }`}
+          >
+            <Sparkles className="w-4 h-4 mr-1" />
+            Card
+          </button>
+        )}
+        <button
+          onClick={() => onScheduleGift(occasion.id)}
+          className={`btn-primary text-sm px-4 py-2 ${
+            variant === 'today' ? 'bg-white text-accent hover:bg-gray-100' : ''
+          }`}
+        >
+          <Gift className="w-4 h-4 mr-1" />
+          Schedule Gift
+        </button>
+      </div>
     );
   };
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Gift, Video, Image, DollarSign } from 'lucide-react';
+import { X, Gift, Video, Image, DollarSign, Sparkles } from 'lucide-react';
 
 export default function GiftScheduler({ occasion, recipient, onSchedule, onClose }) {
   const [activeTab, setActiveTab] = useState('crypto');
@@ -8,6 +8,7 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
     cryptoAmount: '25',
     cryptoToken: 'USDC',
     videoMessage: false,
+    aiCard: false,
     nftCard: false,
     physicalGiftCategory: '',
     budget: 50
@@ -155,6 +156,26 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
                     type="checkbox"
                     checked={giftData.videoMessage}
                     onChange={(e) => setGiftData(prev => ({ ...prev, videoMessage: e.target.checked }))}
+                    className="sr-only peer"
+                  />
+                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                </label>
+              </div>
+
+              {/* AI Birthday Card */}
+              <div className="flex items-center justify-between p-3 bg-surface rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  <div>
+                    <p className="text-sm font-medium text-text">AI Birthday Card</p>
+                    <p className="text-xs text-textMuted">Generate personalized card</p>
+                  </div>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={giftData.aiCard}
+                    onChange={(e) => setGiftData(prev => ({ ...prev, aiCard: e.target.checked }))}
                     className="sr-only peer"
                   />
                   <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
