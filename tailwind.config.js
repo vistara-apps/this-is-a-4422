@@ -9,6 +9,7 @@ export default {
       colors: {
         primary: "hsl(221, 83%, 53%)",
         primaryHover: "hsl(221, 83%, 45%)",
+        secondary: "hsl(271, 91%, 65%)",
         accent: "hsl(142, 76%, 36%)",
         accentSoft: "hsl(142, 76%, 96%)",
         bg: "hsl(0, 0%, 100%)",

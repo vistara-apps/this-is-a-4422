@@ -3,7 +3,7 @@ import { Plus, Users, Calendar, Gift } from 'lucide-react';
 import RecipientCard from './RecipientCard';
 import AddRecipientModal from './AddRecipientModal';
 
-export default function Recipients({ recipients, occasions, onAddRecipient, onAddOccasion, onScheduleGift }) {
+export default function Recipients({ recipients, occasions, onAddRecipient, onAddOccasion, onScheduleGift, onCreateCard }) {
   const [showAddModal, setShowAddModal] = useState(false);
 
   const getRecipientOccasions = (recipientId) => {
@@ -70,6 +70,7 @@ export default function Recipients({ recipients, occasions, onAddRecipient, onAd
               occasions={getRecipientOccasions(recipient.id)}
               onAddOccasion={onAddOccasion}
               onScheduleGift={onScheduleGift}
+              onCreateCard={onCreateCard}
             />
           ))
         ) : (
