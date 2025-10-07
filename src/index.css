@@ -43,4 +43,13 @@
   .input-field {
     @apply w-full px-4 py-3 rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors min-h-[44px];
   }
+
+  /* OnchainKit component styles */
+  .ockConnectWallet_Container {
+    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors;
+  }
+  
+  .ockWalletDropdown_Container {
+    @apply bg-white border border-gray-200 rounded-lg shadow-lg;
+  }
 }

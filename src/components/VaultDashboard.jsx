@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Wallet, Plus, TrendingUp, Calendar, DollarSign, ArrowUpRight } from 'lucide-react';
+import { Wallet, Plus, TrendingUp, Calendar, DollarSign, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { format } from 'date-fns';
+import { useWallet } from '../hooks/useWallet';
+import { EthBalance } from '@coinbase/onchainkit/identity';
 
 export default function VaultDashboard({ balance, scheduledGifts, onAddFunds }) {
   const [showAddFunds, setShowAddFunds] = useState(false);
@@ -26,6 +28,8 @@ export default function VaultDashboard({ balance, scheduledGifts, onAddFunds }) 
     { id: 3, recipient: 'Vault Deposit', amount: 200, date: '2024-01-08', type: 'Deposit', isDeposit: true }
   ];
 
+  const { address, isConnected } = useWallet();
+
   const handleAddFunds = (e) => {
     e.preventDefault();
     if (fundAmount && parseFloat(fundAmount) > 0) {
@@ -42,6 +46,32 @@ export default function VaultDashboard({ balance, scheduledGifts, onAddFunds }) 
         <h2 className="text-2xl font-bold text-text mb-2">Gift Vault</h2>
         <p className="text-textMuted">Manage your gifting budget</p>
       </div>
+
+      {/* Wallet Connection Status */}
+      {isConnected ? (
+        <div className="card p-4 bg-accent/5 border border-accent/20">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-text">Connected Wallet</p>
+              <p className="text-xs text-textMuted font-mono">{address?.slice(0, 6)}...{address?.slice(-4)}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-sm font-medium text-text">ETH Balance</p>
+              <EthBalance address={address} className="text-xs text-textMuted" />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="card p-4 bg-warning/5 border border-warning/20">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-warning">Wallet Not Connected</p>
+              <p className="text-xs text-textMuted">Connect your wallet to enable crypto transactions</p>
+            </div>
+            <ExternalLink className="w-5 h-5 text-warning" />
+          </div>
+        </div>
+      )}
 
       {/* Balance Card */}
       <div className="card p-6 bg-gradient-to-r from-primary to-primary/80 text-white">

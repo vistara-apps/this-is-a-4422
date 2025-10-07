@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { X, Gift, Video, Image, DollarSign } from 'lucide-react';
+import { X, Gift, Video, Image, DollarSign, Wallet } from 'lucide-react';
+import { useWallet } from '../hooks/useWallet';
+import GiftTransactionDemo from './GiftTransactionDemo';
 
 export default function GiftScheduler({ occasion, recipient, onSchedule, onClose }) {
   const [activeTab, setActiveTab] = useState('crypto');
@@ -12,6 +14,8 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
     physicalGiftCategory: '',
     budget: 50
   });
+
+  const { isConnected } = useWallet();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -84,6 +88,19 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
           {/* Crypto Tab */}
           {activeTab === 'crypto' && (
             <div className="space-y-4">
+              {/* Wallet Status */}
+              {!isConnected && (
+                <div className="card p-4 bg-warning/5 border border-warning/20">
+                  <div className="flex items-center space-x-3">
+                    <Wallet className="w-5 h-5 text-warning" />
+                    <div>
+                      <p className="text-sm font-medium text-warning">Wallet Not Connected</p>
+                      <p className="text-xs text-textMuted">Connect your wallet to send crypto gifts</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Token Selection */}
               <div>
                 <label className="block text-sm font-medium text-text mb-2">
@@ -140,6 +157,22 @@ export default function GiftScheduler({ occasion, recipient, onSchedule, onClose
                   ))}
                 </div>
               </div>
+
+              {/* Transaction Demo */}
+              {isConnected && recipient?.walletAddress && (
+                <div className="space-y-3">
+                  <label className="block text-sm font-medium text-text">
+                    Send Now (Demo)
+                  </label>
+                  <GiftTransactionDemo 
+                    recipient={recipient} 
+                    amount={parseFloat(giftData.cryptoAmount) || 0.01}
+                  />
+                  <p className="text-xs text-textMuted">
+                    This is a demo transaction component. In production, gifts would be scheduled and sent automatically.
+                  </p>
+                </div>
+              )}
 
               {/* Video Message */}
               <div className="flex items-center justify-between p-3 bg-surface rounded-lg">
