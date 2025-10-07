@@ -7,6 +7,7 @@ import GiftScheduler from './components/GiftScheduler';
 import Header from './components/Header';
 import Navigation from './components/Navigation';
 import { useGiftChain } from './hooks/useGiftChain';
+import { useCards } from './hooks/useCards';
 
 function App() {
   const [activeTab, setActiveTab] = useState('calendar');
@@ -23,6 +24,14 @@ function App() {
     scheduleGift,
     addFundsToVault
   } = useGiftChain();
+
+  const {
+    savedCards,
+    saveCard,
+    updateCard,
+    deleteCard,
+    getCardsByRecipient
+  } = useCards();
 
   const handleScheduleGift = (occasionId) => {
     const occasion = occasions.find(o => o.id === occasionId);
@@ -72,9 +81,14 @@ function App() {
             <Recipients 
               recipients={recipients}
               occasions={occasions}
+              savedCards={savedCards}
               onAddRecipient={addRecipient}
               onAddOccasion={addOccasion}
               onScheduleGift={handleScheduleGift}
+              onSaveCard={saveCard}
+              onUpdateCard={updateCard}
+              onDeleteCard={deleteCard}
+              getCardsByRecipient={getCardsByRecipient}
             />
           )}
         </div>
@@ -91,6 +105,7 @@ function App() {
           occasion={selectedOccasion}
           recipient={recipients.find(r => r.id === selectedOccasion?.recipientId)}
           onSchedule={handleGiftScheduled}
+          onSaveCard={saveCard}
           onClose={() => {
             setShowGiftScheduler(false);
             setSelectedOccasion(null);
