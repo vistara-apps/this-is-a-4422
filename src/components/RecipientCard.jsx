@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Calendar, Gift, Plus, Heart, User, Briefcase, Users } from 'lucide-react';
+import { Calendar, Gift, Plus, Heart, User, Briefcase, Users, Sparkles } from 'lucide-react';
 import { format } from 'date-fns';
 
-export default function RecipientCard({ recipient, occasions, onAddOccasion, onScheduleGift }) {
+export default function RecipientCard({ recipient, occasions, onAddOccasion, onScheduleGift, onCreateCard }) {
   const [expanded, setExpanded] = useState(false);
   const [showAddOccasion, setShowAddOccasion] = useState(false);
   const [occasionForm, setOccasionForm] = useState({
@@ -79,6 +79,15 @@ export default function RecipientCard({ recipient, occasions, onAddOccasion, onS
 
           {/* Actions */}
           <div className="flex items-center space-x-2">
+            {onCreateCard && (
+              <button
+                onClick={() => onCreateCard(recipient)}
+                className="flex items-center space-x-1 px-3 py-1 bg-gradient-to-r from-primary to-secondary text-white text-xs rounded-full hover:opacity-90 transition-opacity"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>Card</span>
+              </button>
+            )}
             <button
               onClick={() => setExpanded(!expanded)}
               className="text-textMuted hover:text-text transition-colors p-2"
