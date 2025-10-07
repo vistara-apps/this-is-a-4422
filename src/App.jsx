@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Calendar, Gift, Wallet, Users, Settings, Plus } from 'lucide-react';
+import { Calendar, Gift, Wallet, Users, Settings, Plus, Heart } from 'lucide-react';
 import CalendarView from './components/CalendarView';
 import VaultDashboard from './components/VaultDashboard';
 import Recipients from './components/Recipients';
 import GiftScheduler from './components/GiftScheduler';
+import BirthdayCardCreator from './components/BirthdayCardCreator';
 import Header from './components/Header';
 import Navigation from './components/Navigation';
 import { useGiftChain } from './hooks/useGiftChain';
@@ -43,7 +44,8 @@ function App() {
   const navItems = [
     { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'vault', label: 'Vault', icon: Wallet },
-    { id: 'recipients', label: 'Recipients', icon: Users }
+    { id: 'recipients', label: 'Recipients', icon: Users },
+    { id: 'cards', label: 'Cards', icon: Heart }
   ];
 
   return (
@@ -75,6 +77,12 @@ function App() {
               onAddRecipient={addRecipient}
               onAddOccasion={addOccasion}
               onScheduleGift={handleScheduleGift}
+            />
+          )}
+          
+          {activeTab === 'cards' && (
+            <BirthdayCardCreator 
+              recipients={recipients}
             />
           )}
         </div>
