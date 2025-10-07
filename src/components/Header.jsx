@@ -1,5 +1,6 @@
 import React from 'react';
 import { Gift, Bell, Settings } from 'lucide-react';
+import WalletConnection from './WalletConnection';
 
 export default function Header() {
   return (
@@ -17,6 +18,7 @@ export default function Header() {
           </div>
           
           <div className="flex items-center space-x-3">
+            <WalletConnection />
             <button className="p-2 rounded-lg hover:bg-surface transition-colors">
               <Bell className="w-5 h-5 text-textMuted" />
             </button>

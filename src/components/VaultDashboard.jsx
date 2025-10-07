@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { Wallet, Plus, TrendingUp, Calendar, DollarSign, ArrowUpRight } from 'lucide-react';
+import { Wallet, Plus, TrendingUp, Calendar, DollarSign, ArrowUpRight, AlertCircle } from 'lucide-react';
 import { format } from 'date-fns';
+import { useWallet } from '../hooks/useWallet';
+import { WalletConnectionButton } from './WalletConnection';
 
 export default function VaultDashboard({ balance, scheduledGifts, onAddFunds }) {
   const [showAddFunds, setShowAddFunds] = useState(false);
   const [fundAmount, setFundAmount] = useState('');
+  const { isConnected, address, balance: walletBalance, isOnCorrectChain } = useWallet();
 
   // Calculate upcoming commitments (next 30 days)
   const upcomingCommitments = scheduledGifts
@@ -43,13 +46,46 @@ export default function VaultDashboard({ balance, scheduledGifts, onAddFunds }) 
         <p className="text-textMuted">Manage your gifting budget</p>
       </div>
 
+      {/* Wallet Connection Status */}
+      {!isConnected && (
+        <div className="card p-6 border-warning/20 bg-warning/5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <AlertCircle className="w-5 h-5 text-warning" />
+              <div>
+                <p className="font-medium text-text">Connect Your Wallet</p>
+                <p className="text-sm text-textMuted">Connect your wallet to manage funds on Base network</p>
+              </div>
+            </div>
+            <WalletConnectionButton />
+          </div>
+        </div>
+      )}
+
+      {isConnected && !isOnCorrectChain && (
+        <div className="card p-6 border-red-200 bg-red-50">
+          <div className="flex items-center space-x-3">
+            <AlertCircle className="w-5 h-5 text-red-500" />
+            <div>
+              <p className="font-medium text-red-800">Wrong Network</p>
+              <p className="text-sm text-red-600">Please switch to Base network to use GiftChain</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Balance Card */}
       <div className="card p-6 bg-gradient-to-r from-primary to-primary/80 text-white">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <p className="text-white/80 text-sm">Current Balance</p>
+            <p className="text-white/80 text-sm">Vault Balance</p>
             <p className="text-3xl font-bold">${balance.toFixed(2)}</p>
             <p className="text-white/80 text-sm">USDC</p>
+            {isConnected && walletBalance && (
+              <p className="text-white/60 text-xs mt-1">
+                Wallet: {parseFloat(walletBalance.formatted).toFixed(4)} {walletBalance.symbol}
+              </p>
+            )}
           </div>
           <Wallet className="w-8 h-8 text-white/80" />
         </div>
